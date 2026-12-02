@@ -8,9 +8,15 @@ boolean endScreen = false;
 boolean playing = false;
 boolean gameOver = false;
 
+
+ArrayList<Bullet> bullets = new ArrayList<Bullet>();
+
+
 Soul soul; // 
 
 Knight knight;
+
+Bullet bullet; 
 
 void setup() {
   size(400, 400);
@@ -18,6 +24,7 @@ void setup() {
   ellipseMode(CENTER);
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
+  bullet = new Bullet(new PVector(401,401), new PVector(-1,0)); 
   //file = new SoundFile(this,"black knife.mp3");   
   //file.play();
 }
@@ -25,11 +32,16 @@ void setup() {
 
 
 void draw() {
-  background(0);
+  background(39,39,39);
   knight.displayKnight();
   soul.displaySoul();
-  
+  bullet.move(); 
 }
+
+
+
+
+
 
 
 
