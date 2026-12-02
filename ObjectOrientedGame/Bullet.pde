@@ -4,12 +4,12 @@ PVector position;
 PVector accel = new PVector(-0.001,-0.01); 
 PVector velocity;
 float angle; 
-  
+PImage starBullet; 
  
   
   
   Bullet(PVector pos, PVector vel) {
-    
+    starBullet = loadImage("starBullet.png");
     position = pos;
     velocity = vel; 
     
@@ -31,11 +31,13 @@ float angle;
     position.x = constrain(position.x,0,500);
     velocity.x += accel.x; 
     velocity.x += accel.y;
-    
+    image(starBullet,position.x,position.y,60,60); 
    
-    fill(255); // Placeholder bullet drawing, will sprite after logic and size are determined 
-    ellipse(position.x,position.y,30,30); 
+    // Placeholder bullet drawing, will sprite after logic and size are determined 
+    
     popMatrix(); // Ends new canvas layer for rotation 
+    
+    
     
   }
   
