@@ -24,7 +24,7 @@ void setup() {
   ellipseMode(CENTER);
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
-  bullet = new Bullet(new PVector(401,401), new PVector(-1,0)); 
+  bullet = new Bullet(new PVector(240,240), new PVector(-0.1,0.1)); 
   //file = new SoundFile(this,"black knife.mp3");   
   //file.play();
 }
@@ -36,7 +36,7 @@ void draw() {
   knight.displayKnight();
   soul.displaySoul();
   bullet.move();
-  
+  println(bullet.position); 
   
   if (startScreen == true) {
     playing =! true;
@@ -57,6 +57,26 @@ void draw() {
 
 
 
+void startGame() {
+  
+  
+}
+
+void playingGame() {
+  
+  
+}
+
+void deathScreen () {
+  
+  
+}
+
+
+void gameEnd() {
+  
+  
+}
 
 
 
