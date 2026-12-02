@@ -27,7 +27,7 @@ class Knight {
   }
 
 
-
+// Awaiting collison detection 
   void knightLogic() {
   }
 }

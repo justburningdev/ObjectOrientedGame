@@ -35,7 +35,23 @@ void draw() {
   background(39,39,39);
   knight.displayKnight();
   soul.displaySoul();
-  bullet.move(); 
+  bullet.move();
+  
+  
+  if (startScreen == true) {
+    playing =! true;
+    gameOver =! true;
+    endScreen =! true;
+    
+    
+ 
+    
+    
+  }
+  
+  
+  
+  
 }
 
 
@@ -66,6 +82,38 @@ void keyPressed() {
   if (key == 'A' || key == 'a') {
     soul.left = true;
   }
+  
+  //Hitting enter starts the game by switching gamestate boolean toggles
+  if ((keyCode == ENTER) && (startScreen == true)) {
+    playing = true; 
+    startScreen = false; 
+    gameOver = false;
+    endScreen = false; 
+   
+  }
+  // Hitting enter on the final win screen restarts the game 
+  if ((keyCode == ENTER) && (endScreen == true)) {
+   startScreen = true;
+   playing = false;
+   gameOver = false;
+   endScreen = false; 
+    
+  }
+  
+  //Hitting enter when the game ends by dying restarts the game
+  if ((keyCode == ENTER) && (gameOver == true)) {
+  playing = true;
+  startScreen = false;
+  gameOver = false;
+  endScreen = false; 
+    
+    
+    
+  }  
+  
+  
+  
+  
 }
 
 
