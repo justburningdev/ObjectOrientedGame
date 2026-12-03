@@ -9,74 +9,90 @@ boolean playing = false;
 boolean gameOver = false;
 
 
+
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 
 
-Soul soul; // 
+Soul soul; //
 
 Knight knight;
 
-Bullet bullet; 
+Bullet bullet;
 
 void setup() {
   size(400, 400);
-
+  bulletInSpiral(); 
   ellipseMode(CENTER);
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
-  bullet = new Bullet(new PVector(240,240), new PVector(-0.1,0.1)); 
-  //file = new SoundFile(this,"black knife.mp3");   
+  bullet = new Bullet(new PVector(220, 220), new PVector(-0.1, 0.1)); //-220,-220 Top Left, Top Right, 220, -200, 440 total distance   +88 is increment
+  //file = new SoundFile(this,"black knife.mp3");
   //file.play();
 }
 
 
 
 void draw() {
-  background(39,39,39);
+  background(39, 39, 39);
+  bullet.move();
   knight.displayKnight();
   soul.displaySoul();
-  bullet.move();
-  println(bullet.position); 
-  
+
+  println(bullet.position);
+
   if (startScreen == true) {
     playing =! true;
     gameOver =! true;
     endScreen =! true;
-    
-    
- 
-    
-    
+  }
+  //Looping through array to draw and move bullets
+  for(int i = 0; i < bullets.size(); i = i+1) {
+   bullets.get(i).move();  
   }
   
   
-  
-  
 }
+
+
+
+// Function for first bullet pattern (inward spiral)
+void bulletInSpiral() {
+
+  for (int bPosX = 1; bPosX <= 5; bPosX = bPosX+1) {
+
+
+    for (int bPosY = 1; bPosY <= 5; bPosY = bPosY+1) {
+      if (!(((bPosX >= 2) && (bPosX <= 4)) && ((bPosY >= 2) && (bPosY <= 4)))) {
+        bullets.add(new Bullet(new PVector(-220+(88*bPosX), -220+(88*bPosY)), 
+        new PVector(-0.1, 0.1))); 
+      }
+    }
+  }
+}
+
+
+void bulletOutSpiral() {
+}
+
+
+
 
 
 
 
 void startGame() {
-  
-  
 }
 
 void playingGame() {
-  
-  
 }
 
 void deathScreen () {
-  
-  
 }
 
 
 void gameEnd() {
-  
-  
 }
+
 
 
 
@@ -102,38 +118,29 @@ void keyPressed() {
   if (key == 'A' || key == 'a') {
     soul.left = true;
   }
-  
+
   //Hitting enter starts the game by switching gamestate boolean toggles
   if ((keyCode == ENTER) && (startScreen == true)) {
-    playing = true; 
-    startScreen = false; 
+    playing = true;
+    startScreen = false;
     gameOver = false;
-    endScreen = false; 
-   
+    endScreen = false;
   }
-  // Hitting enter on the final win screen restarts the game 
+  // Hitting enter on the final win screen restarts the game
   if ((keyCode == ENTER) && (endScreen == true)) {
-   startScreen = true;
-   playing = false;
-   gameOver = false;
-   endScreen = false; 
-    
+    startScreen = true;
+    playing = false;
+    gameOver = false;
+    endScreen = false;
   }
-  
+
   //Hitting enter when the game ends by dying restarts the game
   if ((keyCode == ENTER) && (gameOver == true)) {
-  playing = true;
-  startScreen = false;
-  gameOver = false;
-  endScreen = false; 
-    
-    
-    
-  }  
-  
-  
-  
-  
+    playing = true;
+    startScreen = false;
+    gameOver = false;
+    endScreen = false;
+  }
 }
 
 

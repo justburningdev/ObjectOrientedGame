@@ -1,7 +1,7 @@
 class Bullet {
   
 PVector position;
-PVector accel = new PVector(-0.001,-0.01); 
+PVector accel = new PVector(-0.01,-0.01); 
 PVector velocity;
 float angle; 
 PImage starBullet; 
@@ -24,18 +24,18 @@ PImage starBullet;
     pushMatrix(); // Starts new canvas layer for rotation
     translate(200,200);
     angle += 1; // Incrementing Angle
-    rotate(radians(angle)); //Rotating by the radians of angle degree
+    //rotate(radians(angle)); //Rotating by the radians of angle degree, I orginally wanted to rotate to make a spiral, ended up cutting for time sake
     position.x += velocity.x; // Incrementing position by velocity 
     position.y += velocity.y;
     position.y = constrain(position.x,0,500);  // Constraining the position to stop the bullet in the middle of the screen for the second phase 
     position.x = constrain(position.x,0,500);
     velocity.x += accel.x; 
     velocity.x += accel.y;
-    image(starBullet,position.x,position.y,60,60); 
-   
-    // Placeholder bullet drawing, will sprite after logic and size are determined 
     
     popMatrix(); // Ends new canvas layer for rotation 
+    if ((position.x != 0) && position.y != 0) {
+    image(starBullet,position.x+200,position.y+200,60,60); 
+    }
     
     
     
