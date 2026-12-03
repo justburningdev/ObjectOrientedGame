@@ -25,7 +25,7 @@ void setup() {
   ellipseMode(CENTER);
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
-  bullet = new Bullet(new PVector(220, 220), new PVector(-0.1, 0.1)); //-220,-220 Top Left, Top Right, 220, -200, 440 total distance   +88 is increment
+  bullet = new Bullet(new PVector(-220, -220), new PVector(0.1, 0.1)); //-220,-220 Top Left, Top Right, 220, -200, 440 total distance   +88 is increment
   //file = new SoundFile(this,"black knife.mp3");
   //file.play();
 }
@@ -38,7 +38,7 @@ void draw() {
   knight.displayKnight();
   soul.displaySoul();
 
-  println(bullet.position);
+ println(bullet.position);
 
   if (startScreen == true) {
     playing =! true;
@@ -61,10 +61,10 @@ void bulletInSpiral() {
   for (int bPosX = 1; bPosX <= 5; bPosX = bPosX+1) {
 
 
-    for (int bPosY = 1; bPosY <= 5; bPosY = bPosY+1) {
+    for (int bPosY = 1; bPosY <= 1; bPosY = bPosY+1) {
       if (!(((bPosX >= 2) && (bPosX <= 4)) && ((bPosY >= 2) && (bPosY <= 4)))) {
         bullets.add(new Bullet(new PVector(-220+(88*bPosX), -220+(88*bPosY)), 
-        new PVector(-0.1, 0.1))); 
+        new PVector(0.1, 0.1))); 
       }
     }
   }
