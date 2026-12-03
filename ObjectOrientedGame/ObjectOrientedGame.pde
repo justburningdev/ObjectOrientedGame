@@ -38,7 +38,7 @@ void draw() {
   knight.displayKnight();
   soul.displaySoul();
 
- println(bullet.position);
+// println(bullet.position);
 
   if (startScreen == true) {
     playing =! true;
@@ -57,16 +57,22 @@ void draw() {
 
 // Function for first bullet pattern (inward spiral)
 void bulletInSpiral() {
+// Lets us know how many bullets to spawn on our x
+  for (int bPosY = 0; bPosY < 5; bPosY = bPosY+1) {
 
-  for (int bPosX = 1; bPosX <= 5; bPosX = bPosX+1) {
-
-
-    for (int bPosY = 1; bPosY <= 1; bPosY = bPosY+1) {
-      if (!(((bPosX >= 2) && (bPosX <= 4)) && ((bPosY >= 2) && (bPosY <= 4)))) {
-        bullets.add(new Bullet(new PVector(-220+(88*bPosX), -220+(88*bPosY)), 
+// Loop lets us know to only spawn 5 bullets on our y (vertical) 
+    for (int bPosX = 0; bPosX < 5; bPosX = bPosX+1) {
+      if (!(bPosX >= 1 && bPosX <=3 && bPosY >= 1 && bPosY <=3 )) {
+        //This adds bullet in the array list with an incremented position
+        bullets.add(new Bullet(new PVector(-20+(88*bPosX), -20+(88*bPosY)), 
         new PVector(0.1, 0.1))); 
+        print(bPosX);
+      }
+      else {
+       print(" "); 
       }
     }
+    println("");
   }
 }
 
