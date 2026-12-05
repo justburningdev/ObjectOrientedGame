@@ -31,6 +31,7 @@ void setup() {
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
   bullet = new Bullet(new PVector(-220, -220), new PVector(0.1, 0.1)); //-220,-220 Top Left, Top Right, 220, -200, 440 total distance   +88 is increment
+  bulletOutSpiral(); 
   //file = new SoundFile(this,"black knife.mp3");
   //file.play();
 }
@@ -106,6 +107,20 @@ void bulletInSpiral(int startPosX, int startPosY, int incrementX, int incrementY
 }
 
 void bulletOutSpiral() {
+  //Looping through array to move bullets out
+  for (int b = 0; b < bullets.size()-1; b+=1) {
+   bullets.get(b).movingIn = false;  
+   bullets.get(b).velocity.setMag(5);
+    bullets2.get(b).movingIn = false;  
+   bullets2.get(b).velocity.setMag(5);
+    bullets3.get(b).movingIn = false;  
+   bullets3.get(b).velocity.setMag(5);
+    bullets4.get(b).movingIn = false;  
+   bullets4.get(b).velocity.setMag(5);
+   //println(bullets.get(b).movingIn);
+  }
+  
+  
 }
 
 
