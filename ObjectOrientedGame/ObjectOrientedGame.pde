@@ -43,6 +43,13 @@ void draw() {
   knight.displayKnight();
   soul.displaySoul();
 
+
+  
+  
+  
+  
+ 
+
 //Loop through bullets array 
 
 
@@ -114,7 +121,7 @@ void playingGame() {
 }
 
 void deathScreen () {
-  
+ 
   
 }
 

@@ -1,7 +1,7 @@
 class Knight {
 
-  PVector knightPosition;
-  PImage knight1;
+  PVector knightPosition; // Knight position
+  PImage knight1; // Knight sprite 
 
 
   Knight(PVector knightPos) {
@@ -16,7 +16,7 @@ class Knight {
 
 
 
-  void displayKnight() {
+  void displayKnight() { // Display of the knight 
     
      fill(255);
     ellipse(200,170,20,20); // Helmet White
@@ -26,8 +26,4 @@ class Knight {
    
   }
 
-
-// Awaiting collison detection 
-  void knightLogic() {
-  }
 }
