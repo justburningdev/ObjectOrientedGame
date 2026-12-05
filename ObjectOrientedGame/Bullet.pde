@@ -16,8 +16,8 @@ class Bullet {
     
     velocity = new PVector(200, 200).sub(pos);
     accel = new PVector(200,200).sub(pos);
-    velocity.setMag(0.1);
-    accel.setMag(0.02);
+    velocity.setMag(5);
+    accel.setMag(0.01);
   }
 
 
