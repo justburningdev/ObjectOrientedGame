@@ -7,13 +7,13 @@ boolean startScreen = true; // Booleans for game state
 boolean endScreen = false;
 boolean playing = false;
 boolean gameOver = false;
-int bulletIndex = 0; 
+int bulletIndex = 0;
 
-
+//ArrayLists for different sets of bullets
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Bullet> bullets2 = new ArrayList<Bullet>();
-ArrayList<Bullet> bullets3 = new ArrayList<Bullet>(); 
-ArrayList<Bullet> bullets4 = new ArrayList<Bullet>(); 
+ArrayList<Bullet> bullets3 = new ArrayList<Bullet>();
+ArrayList<Bullet> bullets4 = new ArrayList<Bullet>();
 
 Soul soul; //
 
@@ -23,10 +23,10 @@ Bullet bullet;
 
 void setup() {
   size(400, 400);
-  bulletInSpiral(-100,-100,120, 120, 4,4,bullets);
-  bulletInSpiral(500,500,-120,-120,4,4,bullets2);
-  bulletInSpiral(500,-100,-120,120,4,4,bullets3);
-  bulletInSpiral(-100,500,120,-120,4,4,bullets4);
+  bulletInSpiral(-100, -100, 120, 120, 4, 4, bullets);
+  bulletInSpiral(500, 500, -120, -120, 4, 4, bullets2);
+  bulletInSpiral(500, -100, -120, 120, 4, 4, bullets3);
+  bulletInSpiral(-100, 500, 120, -120, 4, 4, bullets4);
   ellipseMode(CENTER);
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
@@ -39,61 +39,66 @@ void setup() {
 
 void draw() {
   background(39, 39, 39);
-  
+
   knight.displayKnight();
   soul.displaySoul();
 
-// println(bullet.position);
+//Loop through bullets array 
+
+
+  // println(bullet.position);
 
   if (startScreen == true) {
     playing =! true;
     gameOver =! true;
     endScreen =! true;
   }
-  //Looping through array to draw and move bullets
-  //for(int i = 0; i < bullets.size(); i = i+1) {
-   //bullets.get(i).move(); 
-   if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205)) {
-     if (bulletIndex < bullets.size()-1) {
-    bulletIndex += 1; 
+  //Checking if the bullet sent out is at it's end destination
+  if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205)) {
+    // Check if the index has not passed the desired number of bullets
+    if (bulletIndex < bullets.size()-1) {
+      //If both conditions are met, increment index to move onto next bullet
+      bulletIndex += 1;
+    }
   }
-   }
+  // Calling the bullets to be drawn and moved
   bullets.get(bulletIndex).move();
   bullets2.get(bulletIndex).move();
   bullets3.get(bulletIndex).move();
-  bullets4.get(bulletIndex).move(); 
+  bullets4.get(bulletIndex).move();
+  
+  // Check each arraylist of bullets position for hit detection
+  soul.hitDetect(bullets.get(bulletIndex).position); 
+  soul.hitDetect(bullets2.get(bulletIndex).position);
+  soul.hitDetect(bullets3.get(bulletIndex).position);
+  soul.hitDetect(bullets4.get(bulletIndex).position);
   
 }
 
+
 // Function for first bullet pattern (inward spiral)
-void bulletInSpiral(int startPosX, int startPosY, int incrementX, int incrementY,  int loopX, int loopY, ArrayList<Bullet> bulletList ) {
-  // Change starting position and increment, number of width and height (forloop condition)  
-// Lets us know how many bullets to spawn on our x
-//-100 -100
-//100 Increment
-// 7 7
-//
+void bulletInSpiral(int startPosX, int startPosY, int incrementX, int incrementY, int loopX, int loopY, ArrayList<Bullet> bulletList ) {
+  // Change starting position and increment, number of width and height (forloop condition)
+  // Lets us know how many bullets to spawn on our x
+  //-100 -100
+  //100 Increment
+  // 7 7
+  //
   for (int bPosY = 0; bPosY < loopY; bPosY = bPosY+1) {
 
-// Loop lets us know to only spawn 5 bullets on our y (vertical) 
+    // Loop lets us know to only spawn 5 bullets on our y (vertical)
     for (int bPosX = 0; bPosX < loopX; bPosX = bPosX+1) {
       if (!(bPosX >= 1 && bPosX <=5 && bPosY >= 1 && bPosY <=5 )) {
         //This adds bullet in the array list with an incremented position
-        bulletList.add(new Bullet(new PVector(startPosX+(incrementX*bPosX), startPosY+(incrementY*bPosY)),    
-        new PVector(0.00001, 0.00001))); 
-        print(bPosX);
-      }
-      else {
-       print(" "); 
+        bulletList.add(new Bullet(new PVector(startPosX+(incrementX*bPosX), startPosY+(incrementY*bPosY)),
+          new PVector(0.00001, 0.00001)));
+        
       }
     }
-    println("");
   }
 }
 
-
 void bulletOutSpiral() {
-  
 }
 
 
@@ -109,6 +114,8 @@ void playingGame() {
 }
 
 void deathScreen () {
+  
+  
 }
 
 
