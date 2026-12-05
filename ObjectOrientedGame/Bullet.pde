@@ -1,7 +1,7 @@
 class Bullet {
 
   PVector position;
-  PVector accel = new PVector(0.01, 0.01);
+  PVector accel = new PVector(0.00001, 0.00001);
   PVector velocity;
   float angle;
   PImage starBullet;
@@ -16,8 +16,8 @@ class Bullet {
     
     velocity = new PVector(200, 200).sub(pos);
     accel = new PVector(200,200).sub(pos);
-    velocity.setMag(1);
-    accel.setMag(0.1);
+    velocity.setMag(0.1);
+    accel.setMag(0.02);
   }
 
 
@@ -35,8 +35,13 @@ class Bullet {
     velocity.y += accel.y;
     
     
-    if ((position.x != 0) && position.y != 0) {
+    if (!(position.x >= 195 && position.x <= 205 && position.y >=195 && position.y <=205)) {
       image(starBullet, position.x, position.y, 60, 60);
     }
+    else {
+      velocity.x = 0;
+      velocity.y = 0;
+    }
+    
   }
 }

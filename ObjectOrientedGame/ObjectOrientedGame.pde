@@ -58,14 +58,14 @@ void draw() {
 // Function for first bullet pattern (inward spiral)
 void bulletInSpiral() {
 // Lets us know how many bullets to spawn on our x
-  for (int bPosY = 0; bPosY < 5; bPosY = bPosY+1) {
+  for (int bPosY = 0; bPosY < 7; bPosY = bPosY+1) {
 
 // Loop lets us know to only spawn 5 bullets on our y (vertical) 
-    for (int bPosX = 0; bPosX < 5; bPosX = bPosX+1) {
-      if (!(bPosX >= 1 && bPosX <=3 && bPosY >= 1 && bPosY <=3 )) {
+    for (int bPosX = 0; bPosX < 7; bPosX = bPosX+1) {
+      if (!(bPosX >= 1 && bPosX <=5 && bPosY >= 1 && bPosY <=5 )) {
         //This adds bullet in the array list with an incremented position
-        bullets.add(new Bullet(new PVector(-20+(88*bPosX), -20+(88*bPosY)), 
-        new PVector(0.1, 0.1))); 
+        bullets.add(new Bullet(new PVector(-100+(100*bPosX), -100+(100*bPosY)),    
+        new PVector(0.00001, 0.00001))); //88 increment
         print(bPosX);
       }
       else {
@@ -78,6 +78,7 @@ void bulletInSpiral() {
 
 
 void bulletOutSpiral() {
+  
 }
 
 
