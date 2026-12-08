@@ -4,7 +4,7 @@ class Bullet {
   PVector accel = new PVector(0.00001, 0.00001); // Bullet acceleration
   PVector velocity; // Bullet velocity
   PVector startVelocity; 
-  boolean movingIn = false; 
+  boolean movingIn = true; 
   PImage starBullet; // Bullet sprite
 
 
@@ -19,7 +19,7 @@ class Bullet {
     accel = new PVector(200,200).sub(pos);
     velocity.setMag(5); // Setting magnitude for bullet velocity
     startVelocity = velocity.copy(); 
-    accel.setMag(0.01); // Setting magnitude for bullet acceleration 
+    accel.setMag(0.00001); // Setting magnitude for bullet acceleration 
   }
 
 
@@ -47,7 +47,7 @@ class Bullet {
        
     }
    
-  // println(movingIn); 
+   
    
       
     }

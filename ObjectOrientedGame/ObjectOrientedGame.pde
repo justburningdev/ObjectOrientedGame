@@ -1,5 +1,7 @@
 //Object Oriented Game Start
 
+
+
 import processing.sound.*; // Sound library importation code
 SoundFile file;
 
@@ -11,7 +13,7 @@ boolean gameOver = false;
 int timer = 0; 
 int bulletIndex = 0;
 
-//ArrayLists for different sets of bullets
+//ArrayLists for different sets of bullets, used W3 schools for help on arraylist syntax https://www.w3schools.com/java/java_arraylist.asp
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 ArrayList<Bullet> bullets2 = new ArrayList<Bullet>();
 ArrayList<Bullet> bullets3 = new ArrayList<Bullet>();
@@ -21,7 +23,7 @@ Soul soul; //
 
 Knight knight;
 
-Bullet bullet;
+
 
 void setup() {
   size(400, 400);
@@ -32,7 +34,7 @@ void setup() {
   ellipseMode(CENTER);
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
-  bullet = new Bullet(new PVector(-220, -220), new PVector(0.1, 0.1)); //-220,-220 Top Left, Top Right, 220, -200, 440 total distance   +88 is increment
+ 
   
   //file = new SoundFile(this,"black knife.mp3");
   //file.play();
@@ -45,11 +47,11 @@ void draw() {
 
  
 
-  knight.displayKnight();
-  soul.displaySoul();
   
-
   
+  
+println(bullets.get(bulletIndex).position);
+ // println();
   
   
   
@@ -68,18 +70,39 @@ void draw() {
   
   if (firstPattern == true) {
    bulletPattern(); 
-   
+   knight.displayKnight();
+   soul.displaySoul();
+   text(soul.health,350,20);
    timer = timer +1;
   
     
   }
-  
-  if (timer == 450) {
+  // Timer check to call second attack function once. 
+  if (timer == 500) {
    bulletOutSpiral();  
    timer = timer+1; 
+   bulletIndex = 0;
+   
   }
   
-  
+  if (timer > 500) {
+    //This if checks if the bullet is off the screen in the x or y, if either is true and moving in is false, move to the next bullet. 
+    if ((( bullets.get(bulletIndex).position.x >= 400 ||  bullets.get(bulletIndex).position.x <= 0) ||  (bullets.get(bulletIndex).position.y >=400 || bullets.get(bulletIndex).position.y <=0)) 
+    && (bullets.get(bulletIndex).movingIn == false)) {
+    
+     // Check if the index has not passed the desired number of bullets
+    if (bulletIndex < bullets.size()-1) {
+      //If both conditions are met, increment index to move onto next bullet
+      bulletIndex += 1;
+      
+    }
+  }
+    
+   bullets.get(bulletIndex).movingIn = false; 
+   bullets2.get(bulletIndex).movingIn = false;
+   bullets3.get(bulletIndex).movingIn = false;
+   bullets4.get(bulletIndex).movingIn = false;
+  }
   
   
   //Checking if the bullet sent out is at it's end destination
@@ -136,6 +159,7 @@ void bulletOutSpiral() {
     bullets4.get(b).movingIn = false;
     //println("Helloooo");
    //println(bullets.get(b).movingIn);
+   
   }
   
   
@@ -161,7 +185,9 @@ void bulletPattern() {
   bullets3.get(bulletIndex).move();
   bullets4.get(bulletIndex).move();
   
-  if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205) && (bullets.get(bulletIndex).movingIn == false)) {
+  //Checking if bullets are inside the middle of the screen and movingIn is true 
+  if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205) &&
+  (bullets.get(bulletIndex).movingIn == true)) {
     // Check if the index has not passed the desired number of bullets
     if (bulletIndex < bullets.size()-1) {
       //If both conditions are met, increment index to move onto next bullet
