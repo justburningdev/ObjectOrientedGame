@@ -8,6 +8,7 @@ boolean endScreen = false;
 boolean firstPattern = false;
 boolean secondPattern = false; 
 boolean gameOver = false;
+int timer = 0; 
 int bulletIndex = 0;
 
 //ArrayLists for different sets of bullets
@@ -32,7 +33,7 @@ void setup() {
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
   bullet = new Bullet(new PVector(-220, -220), new PVector(0.1, 0.1)); //-220,-220 Top Left, Top Right, 220, -200, 440 total distance   +88 is increment
-  bulletOutSpiral(); 
+  
   //file = new SoundFile(this,"black knife.mp3");
   //file.play();
 }
@@ -41,6 +42,8 @@ void setup() {
 
 void draw() {
   background(39, 39, 39);
+
+ 
 
   knight.displayKnight();
   soul.displaySoul();
@@ -64,9 +67,20 @@ void draw() {
   }
   
   if (firstPattern == true) {
-   firstPattern(); 
+   bulletPattern(); 
+   
+   timer = timer +1;
+  
     
   }
+  
+  if (timer == 450) {
+   bulletOutSpiral();  
+   timer = timer+1; 
+  }
+  
+  
+  
   
   //Checking if the bullet sent out is at it's end destination
  
@@ -108,9 +122,25 @@ void bulletInSpiral(int startPosX, int startPosY, int incrementX, int incrementY
 void bulletOutSpiral() {
   //Looping through array to move bullets out
   for (int b = 0; b < bullets.size()-1; b+=1) {
-  
+    bullets.get(b).velocity.x*=-1;
+    bullets.get(b).velocity.y*=-1;
+    bullets2.get(b).velocity.x*=-1;
+    bullets2.get(b).velocity.y*=-1;
+    bullets3.get(b).velocity.x*=-1;
+    bullets3.get(b).velocity.y*=-1;
+    bullets4.get(b).velocity.x*=-1;
+    bullets4.get(b).velocity.y*=-1;
+    bullets.get(b).movingIn = false;
+    bullets2.get(b).movingIn = false;
+    bullets3.get(b).movingIn = false;
+    bullets4.get(b).movingIn = false;
+    //println("Helloooo");
    //println(bullets.get(b).movingIn);
   }
+  
+  
+  
+  
   
   
 }
@@ -124,14 +154,14 @@ void bulletOutSpiral() {
 void startGame() {
 }
 
-void firstPattern() {
+void bulletPattern() {
   
   bullets.get(bulletIndex).move();
   bullets2.get(bulletIndex).move();
   bullets3.get(bulletIndex).move();
   bullets4.get(bulletIndex).move();
   
-  if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205)) {
+  if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205) && (bullets.get(bulletIndex).movingIn == false)) {
     // Check if the index has not passed the desired number of bullets
     if (bulletIndex < bullets.size()-1) {
       //If both conditions are met, increment index to move onto next bullet
@@ -146,10 +176,7 @@ void firstPattern() {
 }
 
 
-void secondPattern() {
-  
-  
-}
+
 
 
 void deathScreen () {

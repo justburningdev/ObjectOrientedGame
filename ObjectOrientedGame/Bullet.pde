@@ -4,7 +4,7 @@ class Bullet {
   PVector accel = new PVector(0.00001, 0.00001); // Bullet acceleration
   PVector velocity; // Bullet velocity
   PVector startVelocity; 
-  boolean movingIn = true; 
+  boolean movingIn = false; 
   PImage starBullet; // Bullet sprite
 
 
@@ -29,22 +29,27 @@ class Bullet {
   void move() {
 
 
-    position.x += velocity.x; // Incrementing position by velocity
-    position.y += velocity.y;
+    
     // position.y = constrain(position.x,0,500);  // Constraining the position to stop the bullet in the middle of the screen for the second phase
     //  position.x = constrain(position.x,0,500);
-    velocity.x += accel.x;
-    velocity.y += accel.y;
+   
     
     // If the bullet is not in the range of coords behind the knight, draw the bullets, when they are in the range, stop drawing them. 
     // This keeps the bullet hitboxes behind the knight, working as a knight hitbox
     if (!(position.x >= 195 && position.x <= 205 && position.y >=195 && position.y <=205)|| movingIn == false) {
       image(starBullet, position.x, position.y, 60, 60);
+      position.x += velocity.x; // Incrementing position by velocity
+      position.y += velocity.y;
+      
+       velocity.x += accel.x;
+       velocity.y += accel.y;
+       
+       
     }
-    else if (movingIn == true) {
-      velocity.x = 0;
-      velocity.y = 0;
+   
+  // println(movingIn); 
+   
+      
     }
     
   }
-}
