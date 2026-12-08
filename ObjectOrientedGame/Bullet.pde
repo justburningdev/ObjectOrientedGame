@@ -45,6 +45,6 @@ class Bullet {
       velocity.x = 0;
       velocity.y = 0;
     }
-    println(movingIn); 
+    
   }
 }

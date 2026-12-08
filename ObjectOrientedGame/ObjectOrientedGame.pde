@@ -5,7 +5,8 @@ SoundFile file;
 
 boolean startScreen = true; // Booleans for game state
 boolean endScreen = false;
-boolean playing = false;
+boolean firstPattern = false;
+boolean secondPattern = false; 
 boolean gameOver = false;
 int bulletIndex = 0;
 
@@ -43,7 +44,7 @@ void draw() {
 
   knight.displayKnight();
   soul.displaySoul();
-
+  
 
   
   
@@ -57,23 +58,20 @@ void draw() {
   // println(bullet.position);
 
   if (startScreen == true) {
-    playing =! true;
+    firstPattern =! true;
     gameOver =! true;
     endScreen =! true;
   }
-  //Checking if the bullet sent out is at it's end destination
-  if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205)) {
-    // Check if the index has not passed the desired number of bullets
-    if (bulletIndex < bullets.size()-1) {
-      //If both conditions are met, increment index to move onto next bullet
-      bulletIndex += 1;
-    }
+  
+  if (firstPattern == true) {
+   firstPattern(); 
+    
   }
+  
+  //Checking if the bullet sent out is at it's end destination
+ 
   // Calling the bullets to be drawn and moved
-  bullets.get(bulletIndex).move();
-  bullets2.get(bulletIndex).move();
-  bullets3.get(bulletIndex).move();
-  bullets4.get(bulletIndex).move();
+  
   
   // Check each arraylist of bullets position for hit detection
   soul.hitDetect(bullets.get(bulletIndex).position); 
@@ -92,6 +90,7 @@ void bulletInSpiral(int startPosX, int startPosY, int incrementX, int incrementY
   //100 Increment
   // 7 7
   //
+  
   for (int bPosY = 0; bPosY < loopY; bPosY = bPosY+1) {
 
     // Loop lets us know to only spawn 5 bullets on our y (vertical)
@@ -109,14 +108,7 @@ void bulletInSpiral(int startPosX, int startPosY, int incrementX, int incrementY
 void bulletOutSpiral() {
   //Looping through array to move bullets out
   for (int b = 0; b < bullets.size()-1; b+=1) {
-   bullets.get(b).movingIn = false;  
-   bullets.get(b).velocity.setMag(5);
-    bullets2.get(b).movingIn = false;  
-   bullets2.get(b).velocity.setMag(5);
-    bullets3.get(b).movingIn = false;  
-   bullets3.get(b).velocity.setMag(5);
-    bullets4.get(b).movingIn = false;  
-   bullets4.get(b).velocity.setMag(5);
+  
    //println(bullets.get(b).movingIn);
   }
   
@@ -132,8 +124,33 @@ void bulletOutSpiral() {
 void startGame() {
 }
 
-void playingGame() {
+void firstPattern() {
+  
+  bullets.get(bulletIndex).move();
+  bullets2.get(bulletIndex).move();
+  bullets3.get(bulletIndex).move();
+  bullets4.get(bulletIndex).move();
+  
+  if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205)) {
+    // Check if the index has not passed the desired number of bullets
+    if (bulletIndex < bullets.size()-1) {
+      //If both conditions are met, increment index to move onto next bullet
+      bulletIndex += 1;
+      
+      
+      
+    }
+  }
+  
+  
 }
+
+
+void secondPattern() {
+  
+  
+}
+
 
 void deathScreen () {
  
@@ -172,7 +189,7 @@ void keyPressed() {
 
   //Hitting enter starts the game by switching gamestate boolean toggles
   if ((keyCode == ENTER) && (startScreen == true)) {
-    playing = true;
+    firstPattern = true;
     startScreen = false;
     gameOver = false;
     endScreen = false;
@@ -180,14 +197,14 @@ void keyPressed() {
   // Hitting enter on the final win screen restarts the game
   if ((keyCode == ENTER) && (endScreen == true)) {
     startScreen = true;
-    playing = false;
+    firstPattern = false;
     gameOver = false;
     endScreen = false;
   }
 
   //Hitting enter when the game ends by dying restarts the game
   if ((keyCode == ENTER) && (gameOver == true)) {
-    playing = true;
+    firstPattern = true;
     startScreen = false;
     gameOver = false;
     endScreen = false;
