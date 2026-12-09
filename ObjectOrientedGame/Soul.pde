@@ -60,7 +60,7 @@ class Soul {
     distance = dist(position.x, position.y, bulletPos.x, bulletPos.y); // Compares distance from soul position coords to bullet position coords
 
     // What happens when we collide, subtract 1 from HP and reset iframes
-    if (distance < 70 && iframes > 1.0*frameRate) {
+    if (distance < 40 && iframes > 1.0*frameRate) {
       iframes = 0;
       health = health - 1;
     }

@@ -27,31 +27,32 @@ Knight knight;
 
 void setup() {
   size(400, 400);
-  bulletInSpiral(-100, -100, 120, 120, 4, 4, bullets);
-  bulletInSpiral(500, 500, -120, -120, 4, 4, bullets2);
-  bulletInSpiral(500, -100, -120, 120, 4, 4, bullets3);
-  bulletInSpiral(-100, 500, 120, -120, 4, 4, bullets4);
+  firstBulletPattern(-100, -100, 120, 120, 4, 4, bullets);
+  firstBulletPattern(500, 500, -120, -120, 4, 4, bullets2);
+  firstBulletPattern(500, -100, -120, 120, 4, 4, bullets3);
+  firstBulletPattern(-100, 500, 120, -120, 4, 4, bullets4);
   ellipseMode(CENTER);
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
- 
+  file = new SoundFile(this,"black knifeOST.mp3");
+   
   
-  //file = new SoundFile(this,"black knife.mp3");
-  //file.play();
+  
+  
 }
 
 
 
 void draw() {
-  background(39, 39, 39);
+  background(0);
 
  
 
   
   
   
-println(bullets.get(bulletIndex).position);
- // println();
+//println(bullets.get(bulletIndex).position);
+  println(timer);
   
   
   
@@ -60,31 +61,67 @@ println(bullets.get(bulletIndex).position);
 //Loop through bullets array 
 
 
-  // println(bullet.position);
-
+  
+// Start screen gamestate
   if (startScreen == true) {
     firstPattern =! true;
     gameOver =! true;
     endScreen =! true;
+    textSize(20);
+    text("Survive the roaring knight! \n \n \n \n \n \n \n \n \n \n \n \n WASD To Move \n \n  Hit ENTER to start",130,50);
   }
   
-  if (firstPattern == true) {
-   bulletPattern(); 
-   knight.displayKnight();
-   soul.displaySoul();
-   text(soul.health,350,20);
-   timer = timer +1;
   
+  if (timer == 1) {
+    file.cue(26.0);
+    file.play();
     
   }
-  // Timer check to call second attack function once. 
+  
+  // First knight sprite
+  if (timer <370) {
+   knight.knightFlourish(); 
+    
+  }
+  
+  
+  //Second knight sprite mid charge
+  if (timer > 370 && timer < 500) {
+    knight.knightCharge(); 
+    
+  }
+  
+  if (timer > 500) {
+    knight.knightRoar();
+    
+  }
+  
+  
+  
+  //First bullet pattern gamestate
+  if (firstPattern == true) {
+  
+    bulletPattern(); 
+   soul.displaySoul();
+   fill(255,0,0);
+   textSize(60);
+   text(soul.health,340,50);
+   timer = timer +1;
+  
+  }
+  //These two conditionals with the timers are for the second bullet pattern gamestate
+  // Timer check to call second attack function and gamestate properties once.
   if (timer == 500) {
    bulletOutSpiral();  
    timer = timer+1; 
    bulletIndex = 0;
    
-  }
   
+   
+   
+   
+  }
+  //Timer check for repeating elements of second bullet pattern gamestate
   if (timer > 500) {
     //This if checks if the bullet is off the screen in the x or y, if either is true and moving in is false, move to the next bullet. 
     if ((( bullets.get(bulletIndex).position.x >= 400 ||  bullets.get(bulletIndex).position.x <= 0) ||  (bullets.get(bulletIndex).position.y >=400 || bullets.get(bulletIndex).position.y <=0)) 
@@ -105,6 +142,11 @@ println(bullets.get(bulletIndex).position);
   }
   
   
+  
+  
+  
+  
+  
   //Checking if the bullet sent out is at it's end destination
  
   // Calling the bullets to be drawn and moved
@@ -119,20 +161,18 @@ println(bullets.get(bulletIndex).position);
 }
 
 
-// Function for first bullet pattern (inward spiral)
-void bulletInSpiral(int startPosX, int startPosY, int incrementX, int incrementY, int loopX, int loopY, ArrayList<Bullet> bulletList ) {
+// Function for first bullet pattern
+void firstBulletPattern(int startPosX, int startPosY, int incrementX, int incrementY, int loopX, int loopY, ArrayList<Bullet> bulletList ) {
+  
+ 
+  
   // Change starting position and increment, number of width and height (forloop condition)
   // Lets us know how many bullets to spawn on our x
-  //-100 -100
-  //100 Increment
-  // 7 7
-  //
-  
   for (int bPosY = 0; bPosY < loopY; bPosY = bPosY+1) {
 
     // Loop lets us know to only spawn 5 bullets on our y (vertical)
     for (int bPosX = 0; bPosX < loopX; bPosX = bPosX+1) {
-      if (!(bPosX >= 1 && bPosX <=5 && bPosY >= 1 && bPosY <=5 )) {
+      if (!(bPosX >= 1 && bPosX <=7 && bPosY >= 1 && bPosY <=5 )) {
         //This adds bullet in the array list with an incremented position
         bulletList.add(new Bullet(new PVector(startPosX+(incrementX*bPosX), startPosY+(incrementY*bPosY)),
           new PVector(0.00001, 0.00001)));
@@ -157,8 +197,7 @@ void bulletOutSpiral() {
     bullets2.get(b).movingIn = false;
     bullets3.get(b).movingIn = false;
     bullets4.get(b).movingIn = false;
-    //println("Helloooo");
-   //println(bullets.get(b).movingIn);
+   
    
   }
   
@@ -175,8 +214,7 @@ void bulletOutSpiral() {
 
 
 
-void startGame() {
-}
+
 
 void bulletPattern() {
   
@@ -205,14 +243,7 @@ void bulletPattern() {
 
 
 
-void deathScreen () {
- 
-  
-}
 
-
-void gameEnd() {
-}
 
 
 

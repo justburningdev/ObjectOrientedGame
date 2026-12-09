@@ -1,11 +1,13 @@
 class Knight {
 
   PVector knightPosition; // Knight position
-  PImage knight1; // Knight sprite 
-
-
+  PImage knight1; // First knight sprite (flourish)
+  PImage knight2; // Knight charging sprite
+  PImage knight3; // Knight roaring sprite 
   Knight(PVector knightPos) {
     knight1 = loadImage("roaringKnight.png");
+    knight2 = loadImage("knightCharge.png");
+    knight3 = loadImage("knightRoar.png");
     knightPosition = knightPos;
     ellipseMode(CENTER);
     imageMode(CENTER);
@@ -16,7 +18,7 @@ class Knight {
 
 
 
-  void displayKnight() { // Display of the knight 
+  void knightFlourish() { // Display of the knight's first sprite (flourish)
     
      fill(255);
     ellipse(200,170,20,20); // Helmet White
@@ -25,5 +27,21 @@ class Knight {
     image(knight1, knightPosition.x, knightPosition.y, 130, 150);
    
   }
+
+// Sprite for the knight's charging sprite 
+void knightCharge() {
+  image(knight2,knightPosition.x,knightPosition.y,130,150);
+  
+  
+}
+
+//Sprite for the knight's second phase (roaring)
+void knightRoar() {
+  image(knight3,knightPosition.x,knightPosition.y,130,150);
+  
+  
+}
+
+
 
 }
