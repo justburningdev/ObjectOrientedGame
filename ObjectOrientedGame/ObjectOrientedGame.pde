@@ -8,10 +8,12 @@ SoundFile file;
 boolean startScreen = true; // Booleans for game state
 boolean endScreen = false;
 boolean firstPattern = false;
-boolean secondPattern = false; 
+boolean secondPattern = false;
 boolean gameOver = false;
-int timer = 0; 
+int timer = 0;
 int bulletIndex = 0;
+
+PImage gameover; // Game Over 
 
 //ArrayLists for different sets of bullets, used W3 schools for help on arraylist syntax https://www.w3schools.com/java/java_arraylist.asp
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
@@ -32,13 +34,11 @@ void setup() {
   firstBulletPattern(500, -100, -120, 120, 4, 4, bullets3);
   firstBulletPattern(-100, 500, 120, -120, 4, 4, bullets4);
   ellipseMode(CENTER);
+  imageMode(CENTER);
+  gameover = loadImage("gameover.png");
   soul = new Soul(new PVector(200, 300));
   knight = new Knight(new PVector(200, 200));
-  file = new SoundFile(this,"black knifeOST.mp3");
-   
-  
-  
-  
+  file = new SoundFile(this, "black knifeOST.mp3");
 }
 
 
@@ -46,126 +46,134 @@ void setup() {
 void draw() {
   background(0);
 
- 
 
-  
-  
-  
-//println(bullets.get(bulletIndex).position);
+
+
+
+
+  //println(bullets.get(bulletIndex).position);
   println(timer);
-  
-  
-  
- 
-
-//Loop through bullets array 
 
 
-  
-// Start screen gamestate
+
+
+
+  //Loop through bullets array
+
+
+
+  // Start screen gamestate
   if (startScreen == true) {
     firstPattern =! true;
     gameOver =! true;
     endScreen =! true;
     textSize(20);
-    text("Survive the roaring knight! \n \n \n \n \n \n \n \n \n \n \n \n WASD To Move \n \n  Hit ENTER to start",130,50);
+    text("Survive the roaring knight! \n \n \n \n \n \n \n \n \n \n \n \n WASD To Move \n \n  Hit ENTER to start", 130, 50);
   }
-  
-  
+
+
   if (timer == 1) {
     file.cue(26.0);
     file.play();
-    
   }
-  
+
   // First knight sprite
   if (timer <370) {
-   knight.knightFlourish(); 
-    
+    knight.knightFlourish();
   }
-  
-  
+
+
   //Second knight sprite mid charge
   if (timer > 370 && timer < 500) {
-    knight.knightCharge(); 
-    
+    knight.knightCharge();
   }
-  
-  if (timer > 500) {
+
+  if (timer > 500 && timer < 829) {
     knight.knightRoar();
-    
   }
-  
-  
-  
+
+
+
   //First bullet pattern gamestate
   if (firstPattern == true) {
-  
-    bulletPattern(); 
-   soul.displaySoul();
-   fill(255,0,0);
-   textSize(60);
-   text(soul.health,340,50);
-   timer = timer +1;
-  
+
+    bulletPattern();
+    soul.displaySoul();
+    fill(255, 0, 0);
+    textSize(60);
+    text(soul.health, 340, 50);
+    timer = timer +1;
   }
   //These two conditionals with the timers are for the second bullet pattern gamestate
   // Timer check to call second attack function and gamestate properties once.
   if (timer == 500) {
-   bulletOutSpiral();  
-   timer = timer+1; 
-   bulletIndex = 0;
-   
-  
-   
-   
-   
+    bulletOutSpiral();
+    timer = timer+1;
+    bulletIndex = 0;
   }
+
   //Timer check for repeating elements of second bullet pattern gamestate
   if (timer > 500) {
-    //This if checks if the bullet is off the screen in the x or y, if either is true and moving in is false, move to the next bullet. 
-    if ((( bullets.get(bulletIndex).position.x >= 400 ||  bullets.get(bulletIndex).position.x <= 0) ||  (bullets.get(bulletIndex).position.y >=400 || bullets.get(bulletIndex).position.y <=0)) 
-    && (bullets.get(bulletIndex).movingIn == false)) {
-    
-     // Check if the index has not passed the desired number of bullets
-    if (bulletIndex < bullets.size()-1) {
-      //If both conditions are met, increment index to move onto next bullet
-      bulletIndex += 1;
-      
+    //This if checks if the bullet is off the screen in the x or y, if either is true and moving in is false, move to the next bullet.
+    if ((( bullets.get(bulletIndex).position.x >= 400 ||  bullets.get(bulletIndex).position.x <= 0) ||  (bullets.get(bulletIndex).position.y >=400 || bullets.get(bulletIndex).position.y <=0))
+      && (bullets.get(bulletIndex).movingIn == false)) {
+
+      // Check if the index has not passed the desired number of bullets
+      if (bulletIndex < bullets.size()-1) {
+        //If both conditions are met, increment index to move onto next bullet
+        bulletIndex += 1;
+      }
     }
+
+    bullets.get(bulletIndex).movingIn = false;
+    bullets2.get(bulletIndex).movingIn = false;
+    bullets3.get(bulletIndex).movingIn = false;
+    bullets4.get(bulletIndex).movingIn = false;
   }
-    
-   bullets.get(bulletIndex).movingIn = false; 
-   bullets2.get(bulletIndex).movingIn = false;
-   bullets3.get(bulletIndex).movingIn = false;
-   bullets4.get(bulletIndex).movingIn = false;
-  }
-  
-  
-  
-  
-  
-  
-  
+
+// Gamestate for triggering a game over
+if ((soul.health == 0 || soul.health == 5)) {
+  gameOver = true;
+  startScreen = false; 
+ endScreen = false;
+ firstPattern = false;
+ secondPattern = false;
+ displayGameOver();
+ file.stop(); 
+ soul.health = 5;
+}
+
+//Setting gamestate to the end screen (victory!) 
+if (timer == 833) {
+ gameOver = false;
+  startScreen = false; 
+ endScreen = true;
+ firstPattern = false;
+ secondPattern = false;
+  file.stop();
+  soul.health = 6;
+  knight.knightDefeat();
+}
+
+
   //Checking if the bullet sent out is at it's end destination
- 
+
   // Calling the bullets to be drawn and moved
-  
-  
+
+
   // Check each arraylist of bullets position for hit detection
-  soul.hitDetect(bullets.get(bulletIndex).position); 
+  soul.hitDetect(bullets.get(bulletIndex).position);
   soul.hitDetect(bullets2.get(bulletIndex).position);
   soul.hitDetect(bullets3.get(bulletIndex).position);
   soul.hitDetect(bullets4.get(bulletIndex).position);
-  
 }
 
 
 // Function for first bullet pattern
 void firstBulletPattern(int startPosX, int startPosY, int incrementX, int incrementY, int loopX, int loopY, ArrayList<Bullet> bulletList ) {
-  
- 
-  
+
+
+
   // Change starting position and increment, number of width and height (forloop condition)
   // Lets us know how many bullets to spawn on our x
   for (int bPosY = 0; bPosY < loopY; bPosY = bPosY+1) {
@@ -176,7 +184,6 @@ void firstBulletPattern(int startPosX, int startPosY, int incrementX, int increm
         //This adds bullet in the array list with an incremented position
         bulletList.add(new Bullet(new PVector(startPosX+(incrementX*bPosX), startPosY+(incrementY*bPosY)),
           new PVector(0.00001, 0.00001)));
-        
       }
     }
   }
@@ -197,15 +204,7 @@ void bulletOutSpiral() {
     bullets2.get(b).movingIn = false;
     bullets3.get(b).movingIn = false;
     bullets4.get(b).movingIn = false;
-   
-   
   }
-  
-  
-  
-  
-  
-  
 }
 
 
@@ -217,29 +216,28 @@ void bulletOutSpiral() {
 
 
 void bulletPattern() {
-  
+
   bullets.get(bulletIndex).move();
   bullets2.get(bulletIndex).move();
   bullets3.get(bulletIndex).move();
   bullets4.get(bulletIndex).move();
-  
-  //Checking if bullets are inside the middle of the screen and movingIn is true 
+
+  //Checking if bullets are inside the middle of the screen and movingIn is true
   if (( bullets.get(bulletIndex).position.x >= 195 &&  bullets.get(bulletIndex).position.x <= 205 &&  bullets.get(bulletIndex).position.y >=195 &&  bullets.get(bulletIndex).position.y <=205) &&
-  (bullets.get(bulletIndex).movingIn == true)) {
+    (bullets.get(bulletIndex).movingIn == true)) {
     // Check if the index has not passed the desired number of bullets
     if (bulletIndex < bullets.size()-1) {
       //If both conditions are met, increment index to move onto next bullet
       bulletIndex += 1;
-      
-      
-      
     }
   }
+}
+
+void displayGameOver() {
+ image(gameover,200,200,400,400);
   
   
 }
-
-
 
 
 
@@ -280,22 +278,35 @@ void keyPressed() {
   }
   // Hitting enter on the final win screen restarts the game
   if ((keyCode == ENTER) && (endScreen == true)) {
-    startScreen = true;
-    firstPattern = false;
+    startScreen = false;
+    firstPattern = true;
     gameOver = false;
     endScreen = false;
+    soul.health = soul.health -2;
+    bulletIndex = 0;
+    timer = 0; 
+    
   }
 
   //Hitting enter when the game ends by dying restarts the game
-  if ((keyCode == ENTER) && (gameOver == true)) {
+  if ((keyCode == ENTER && gameOver == true)) {
     firstPattern = true;
     startScreen = false;
     gameOver = false;
     endScreen = false;
+    soul.health = soul.health -1;
+    bulletIndex = 0;
+    timer = 0;
   }
-}
+
+    //If player is on either end screens, hitting X will exit the program
+    if ((key == 'X' || key == 'x') && gameOver == true || endScreen == true) {
+      exit();
+    }
+  }
 
 
+//Movement with keyreleased to 
 void keyReleased() {
 
   if (key == 'W' || key == 'w') {

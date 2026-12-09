@@ -4,10 +4,12 @@ class Knight {
   PImage knight1; // First knight sprite (flourish)
   PImage knight2; // Knight charging sprite
   PImage knight3; // Knight roaring sprite 
+  PImage knight4; // Knight defeated sprite
   Knight(PVector knightPos) {
     knight1 = loadImage("roaringKnight.png");
     knight2 = loadImage("knightCharge.png");
     knight3 = loadImage("knightRoar.png");
+    knight4 = loadImage("knightDefeated.png");
     knightPosition = knightPos;
     ellipseMode(CENTER);
     imageMode(CENTER);
@@ -42,6 +44,10 @@ void knightRoar() {
   
 }
 
+void knightDefeat() {
+  image(knight4,knightPosition.x,knightPosition.y,130,150);
+  
+}
 
 
 }
