@@ -151,7 +151,7 @@ if (timer == 833) {
  firstPattern = false;
  secondPattern = false;
   file.stop();
-  soul.health = 6;
+  soul.health = 4;
   knight.knightDefeat();
 }
 
@@ -282,9 +282,10 @@ void keyPressed() {
     firstPattern = true;
     gameOver = false;
     endScreen = false;
-    soul.health = soul.health -2;
+    //soul.health = soul.health -2;
     bulletIndex = 0;
     timer = 0; 
+  
     
   }
 

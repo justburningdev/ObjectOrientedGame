@@ -45,7 +45,7 @@ void knightRoar() {
 }
 
 void knightDefeat() {
-  image(knight4,knightPosition.x,knightPosition.y,130,150);
+  image(knight4,200,200,400,400);
   
 }
 
