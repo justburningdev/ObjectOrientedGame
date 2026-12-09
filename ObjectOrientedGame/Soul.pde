@@ -5,12 +5,12 @@ class Soul {
   boolean right = false;
   boolean up = false;
   boolean down = false;
- 
- 
+
+
   int health = 4; // Health counter
-  
+
   float iframes = 0; // Iframe counter
-  
+
   PImage player; // Image for soul
 
   //Constructor for Soul Object
@@ -19,7 +19,7 @@ class Soul {
     imageMode(CENTER);
     position = tempPos;
     player = loadImage("playerSoul.png");
-    iframes = 1.0*frameRate; // Amount of iframes (1 second) 
+    iframes = 1.0*frameRate; // Amount of iframes (1 second)
   }
 
   // Movement for the player
@@ -43,11 +43,11 @@ class Soul {
       position.x  = position.x + 4;
     }
 
-    iframes = iframes + 1; // Increment iframes to make it a counter 
+    iframes = iframes + 1; // Increment iframes to make it a counter
   }
 
 
-
+  // Display function for the soul sprite
   void displaySoul() {
     image(player, position.x, position.y, 20, 20);
     move();
@@ -57,7 +57,8 @@ class Soul {
   void hitDetect(PVector bulletPos) {
     float distance; // Function variable for distance
 
-    distance = dist(position.x, position.y, bulletPos.x, bulletPos.y); // Compares distance from soul position coords to bullet position coords
+    // Compares distance from soul position coords to bullet position coords
+    distance = dist(position.x, position.y, bulletPos.x, bulletPos.y);
 
     // What happens when we collide, subtract 1 from HP and reset iframes
     if (distance < 40 && iframes > 1.0*frameRate) {
